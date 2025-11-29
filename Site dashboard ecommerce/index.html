@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Eletrônicos - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#29e361',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="flex min-h-screen bg-gray-100 font-sans">
+
+    <!-- Sidebar -->
+    <aside class="sidebar fixed left-0 top-0 w-64 h-full bg-gray-200 text-white p-6 flex flex-col overflow-y-auto space-y-6">
+        <div class="text-2xl text-green-400 font-bold text-primary">E-Tech Admin</div>
+
+        <nav class="menu text-gray-300">
+            <ul class="space-y-3">
+                <li>
+                    <a href="#" data-page="home" class="flex items-center text-black gap-2 p-3 rounded hover:bg-gray-600 transition duration-200">
+                        <span>🏠</span> Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" data-page="dashboard" class="flex items-center text-black gap-2 p-3 rounded hover:bg-gray-700 transition duration-200">
+                        📊 Gráficos Dashboard
+                    </a>
+                </li>
+
+                <li class="submenu-parent">
+                    <a href="#" class="submenu-toggle flex justify-between items-center p-3 rounded hover:bg-gray-700 transition duration-200">
+                        <span class="flex items-center text-black gap-2">📦 Produtos</span>
+                        <span class="arrow text-gray-500">▼</span>
+                    </a>
+
+                    <ul class="submenu hidden pl-4 space-y-2 mt-2">
+                        <li><a href="#" data-page="produtos-listar" class="block text-black p-2 rounded hover:bg-gray-700 transition duration-200">Listar Produtos</a></li>
+                        <li><a href="#" data-page="produtos-cadastrar" class="block text-black p-2 rounded hover:bg-gray-700 transition duration-200">Cadastrar Produto</a></li>
+                        <li><a href="#" data-page="produtos-importar" class="block text-black p-2 rounded hover:bg-gray-700 transition duration-200">Importar</a></li>
+                    </ul>
+                </li>
+
+                <li class="submenu-parent">
+                    <a href="#" class="submenu-toggle flex justify-between items-center p-3 rounded hover:bg-gray-700 transition duration-200">
+                        <span class="flex items-center text-black gap-2">👥 Clientes</span>
+                        <span class="arrow text-gray-500">▼</span>
+                    </a>
+
+                    <ul class="submenu hidden pl-4 space-y-2 mt-2">
+                        <li><a href="#" data-page="clientes-listar" class="block text-black p-2 rounded hover:bg-gray-700 transition duration-200">Listar Clientes</a></li>
+                        <li><a href="#" data-page="clientes-cadastrar" class="block text-black p-2 rounded hover:bg-gray-700 transition duration-200">Cadastrar Cliente</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Content -->
+    <div class="content flex-1 ml-64 p-6">
+        <header class="header flex justify-between items-center bg-white shadow-sm rounded-lg p-4 mb-6">
+            <h1 class="text-xl font-semibold">Bem-vindo ao Painel de Controle</h1>
+            <div class="user-info flex items-center text-black gap-2">
+                Admin ⚙️
+            </div>
+        </header>
+
+        <main id="main-content" class="space-y-10">
+
+            <!-- HOME -->
+            <section id="page-home" class="page-content block">
+                <h2 class="text-2xl font-semibold mb-4">Início</h2>
+                <p class="text-gray-600 mb-6">Visão geral do sistema de e-commerce.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <div class="stat-card bg-white rounded-lg shadow-md p-6 border-l-4 border-primary">
+                        <h3 class="text-gray-700">Total de Vendas</h3>
+                        <p class="text-2xl font-bold text-primary">R$ 150.000,00</p>
+                    </div>
+                    <div class="stat-card bg-white rounded-lg shadow-md p-6 border-l-4 border-primary">
+                        <h3 class="text-gray-700">Produtos em Estoque</h3>
+                        <p class="text-2xl font-bold text-primary">850 Itens</p>
+                    </div>
+                    <div class="stat-card bg-white rounded-lg shadow-md p-6 border-l-4 border-primary">
+                        <h3 class="text-gray-700">Novos Clientes</h3>
+                        <p class="text-2xl font-bold text-primary">45</p>
+                    </div>
+                    <div class="stat-card bg-white rounded-lg shadow-md p-6 border-l-4 border-primary">
+                        <h3 class="text-gray-700">Pedidos Pendentes</h3>
+                        <p class="text-2xl font-bold text-primary">12</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DASHBOARD -->
+            <section id="page-dashboard" class="page-content hidden">
+                <h2 class="text-2xl font-semibold mb-6">Dashboard de Vendas</h2>
+
+                <div class="bg-white rounded-lg shadow-md p-6 mb-10 h-80">
+                    <h3 class="text-lg font-medium mb-4">Vendas por Mês</h3>
+                    <canvas id="vendasChart"></canvas>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 h-80">
+                    <h3 class="text-lg font-medium mb-4">Distribuição por Categoria</h3>
+                    <canvas id="categoriaChart"></canvas>
+                </div>
+            </section>
+
+            <!-- FORM PRODUTO -->
+            <section id="page-produtos-cadastrar" class="page-content hidden">
+                <h2 class="text-2xl font-semibold mb-6">Cadastrar Produto</h2>
+
+                <form id="form-produto" class="space-y-6 bg-white p-6 rounded-lg shadow-md">
+                    <div class="grid gap-4">
+                        <label class="block">Nome:
+                            <input type="text" id="prod-nome" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary" required>
+                        </label>
+                        <label class="block">Descrição:
+                            <textarea id="prod-descricao" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary" rows="3"></textarea>
+                        </label>
+                        <label class="block">Características:
+                            <input type="text" id="prod-caracteristicas" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary">
+                        </label>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label>Valor:
+                                <input type="number" id="prod-valor" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary">
+                            </label>
+                            <label>Estoque:
+                                <input type="number" id="prod-estoque" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary">
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-primary bg-primary text-white px-6 py-2 rounded hover:bg-green-600 transition">Salvar</button>
+                </form>
+            </section>
+
+            <!-- LISTA PRODUTOS -->
+            <section id="page-produtos-listar" class="page-content hidden">
+                <h2 class="text-2xl font-semibold mb-6">Produtos em Estoque</h2>
+
+                <table class="w-full bg-white shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="p-3">Nome</th>
+                            <th class="p-3">Valor</th>
+                            <th class="p-3">Estoque</th>
+                            <th class="p-3">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-produtos" class="text-center divide-y divide-gray-200"></tbody>
+                </table>
+            </section>
+
+            <!-- IMPORTAÇÃO -->
+            <section id="page-produtos-importar" class="page-content hidden">
+                <h2 class="text-2xl font-semibold mb-6">Importar Produtos</h2>
+
+                <form id="form-importar-produto" class="bg-white p-6 rounded-lg shadow-md space-y-4">
+                    <label class="block">Arquivo:
+                        <input type="file" id="import-file" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary">
+                    </label>
+                    <button class="btn-primary bg-primary text-white px-6 py-2 rounded hover:bg-green-600 transition">Importar</button>
+                </form>
+            </section>
+
+            <!-- CLIENTES -->
+            <section id="page-clientes-cadastrar" class="page-content hidden">
+                <h2 class="text-2xl font-semibold mb-6">Cadastrar Cliente</h2>
+
+                <form id="form-cliente" class="space-y-6 bg-white p-6 rounded-lg shadow-md">
+                    <label class="block">Nome:
+                        <input type="text" id="cli-nome" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary">
+                    </label>
+                    <label class="block">Endereço:
+                        <input type="text" id="cli-endereco" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary">
+                    </label>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label>Telefone:
+                            <input type="tel" id="cli-telefone" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary">
+                        </label>
+                        <label>E-mail:
+                            <input type="email" id="cli-email" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary">
+                        </label>
+                    </div>
+
+                    <button class="btn-primary bg-primary text-white px-6 py-2 rounded hover:bg-green-600 transition">Salvar</button>
+                </form>
+            </section>
+
+            <!-- LISTA CLIENTES -->
+            <section id="page-clientes-listar" class="page-content hidden">
+                <h2 class="text-2xl font-semibold mb-6">Clientes</h2>
+
+                <table class="w-full bg-white shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="p-3">Nome</th>
+                            <th class="p-3">E-mail</th>
+                            <th class="p-3">Telefone</th>
+                            <th class="p-3">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabela-clientes" class="text-center divide-y divide-gray-200"></tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
